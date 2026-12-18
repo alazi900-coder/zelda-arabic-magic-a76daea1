@@ -5,7 +5,7 @@ import { describe, it, expect } from 'vitest';
 import { importSteinsGateIso } from '../steinsgate-format';
 import { STEINSGATE_TAG_RE, isSteinsGateTranslatable } from '../steinsgate-tags';
 
-const path = process.env.STEINSGATE_TEST_ISO;
+const path = process.env["STEINSGATE_TEST_ISO"];
 describe.skipIf(!path)('local English PSP ISO', () => {
   it('extracts visible text and recognizes every percent command', async () => {
     const fd = openSync(path!, 'r');

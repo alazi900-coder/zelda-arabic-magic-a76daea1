@@ -5,7 +5,7 @@ import { useCallback, useRef } from "react";
  * Replaces the repetitive pattern: setter(msg); setTimeout(() => setter(""), duration);
  */
 export function useTimedMessage(setter: (msg: string) => void) {
-  const timerRef = useRef<ReturnType<typeof setTimeout>>();
+  const timerRef = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
 
   const show = useCallback((msg: string, duration = 3000) => {
     if (timerRef.current) clearTimeout(timerRef.current);

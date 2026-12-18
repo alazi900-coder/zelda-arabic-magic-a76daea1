@@ -262,7 +262,7 @@ const TableFilterTree: React.FC<Props> = ({ value, onChange, tables, counts, tot
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="ابحث عن جدول..."
-            className="flex-1 bg-transparent text-sm font-body outline-none placeholder:text-muted-foreground"
+            className="flex-1 bg-transparent text-sm font-body outline-hidden placeholder:text-muted-foreground"
           />
           {query && (
             <button onClick={() => setQuery("")} className="opacity-60 hover:opacity-100">

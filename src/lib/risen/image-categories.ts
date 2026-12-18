@@ -81,8 +81,8 @@ export function classifyImagePath(path: string): ImageSection {
   if (top === "NoMip" && baseNameOf(path).startsWith(LOADING_HINT_PREFIX)) {
     return LOCALIZATION_SECTIONS["loading-hints"];
   }
-  if (top === "GUI") return LOCALIZATION_SECTIONS.gui;
-  if (top === "achievements") return LOCALIZATION_SECTIONS.achievements;
+  if (top === "GUI") return LOCALIZATION_SECTIONS["gui"];
+  if (top === "achievements") return LOCALIZATION_SECTIONS["achievements"];
 
   const otherLabel = OTHER_FOLDER_LABELS[top];
   if (otherLabel) {

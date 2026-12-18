@@ -3,7 +3,7 @@
  * English/Message/ (see ph-editor-bridge.ts for the format and the
  * control-code safety rules). Building rewrites each edited file in place. */
 import { useCallback, useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "@/lib/router-compat";
 import { ArrowRight, AlertTriangle, CheckCircle2, FileCode2, Loader2, ShieldCheck } from "lucide-react";
 import { toast } from "sonner";
 import {

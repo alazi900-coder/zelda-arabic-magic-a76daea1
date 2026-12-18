@@ -33,9 +33,11 @@ export interface ConsistencyPanelResults {
 
 export interface WeakTranslation {
   key: string;
-  suggestion?: string;
-  score?: number;
-  reason?: string;
+  original: string;
+  current: string;
+  suggestion: string;
+  score: number;
+  reason: string;
 }
 
 export interface AutoCorrectResult {

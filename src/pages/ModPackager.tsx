@@ -1,7 +1,7 @@
 import { useState, useCallback, useRef, useEffect } from "react";
 import { init as initZstd, decompress as zstdDecompress } from "@bokuweb/zstd-wasm";
 
-import { Link } from "react-router-dom";
+import { Link } from "@/lib/router-compat";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Slider } from "@/components/ui/slider";
@@ -1411,7 +1411,7 @@ export default function ModPackager() {
                   value={bdatSubPath}
                   onChange={e => setBdatSubPath(e.target.value)}
                   placeholder="gb"
-                  className="flex-1 bg-transparent outline-none text-foreground min-w-0"
+                  className="flex-1 bg-transparent outline-hidden text-foreground min-w-0"
                   dir="ltr"
                 />
                 <span className="text-muted-foreground shrink-0">/{"filename"}.bdat</span>

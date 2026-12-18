@@ -78,7 +78,7 @@ const NewlineSplitPanel: React.FC<NewlineSplitPanelProps> = ({
   const rejected = results.filter(r => r.status === 'rejected').length;
 
   // Auto-rescan when charLimit changes (debounced)
-  const rescanTimer = useRef<ReturnType<typeof setTimeout>>();
+  const rescanTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   const prevLimit = useRef(charLimit);
   useEffect(() => {
     if (prevLimit.current !== charLimit) {

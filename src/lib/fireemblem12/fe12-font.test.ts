@@ -29,7 +29,7 @@ describe("fe12-font glyph codec", () => {
   }
 
   it("builds a minimal font, reads its glyph list, and decodes a known glyph", () => {
-    const buffer = buildSyntheticFont([{ code: 0x8341, width: 10, raster: PATTERNS.checkerboard }]);
+    const buffer = buildSyntheticFont([{ code: 0x8341, width: 10, raster: PATTERNS["checkerboard"] }]);
 
     const glyphs = readFe12Font(buffer);
     expect(glyphs).toHaveLength(1);
@@ -37,27 +37,27 @@ describe("fe12-font glyph codec", () => {
     expect(glyphs[0].width).toBe(10);
 
     const { raster } = decodeFe12Glyph(buffer, glyphs[0].glyphAbs);
-    expect(raster).toEqual(PATTERNS.checkerboard);
+    expect(raster).toEqual(PATTERNS["checkerboard"]);
   });
 
   it("writeFe12GlyphInPlace refuses a replacement that doesn't fit the original slot's budget", () => {
-    const original = encodeFe12Glyph(PATTERNS.empty); // tiny — one all-zero-run token
+    const original = encodeFe12Glyph(PATTERNS["empty"]); // tiny — one all-zero-run token
     const buffer = new Uint8Array(original.length);
     buffer.set(original, 0);
     const slot = { code: 0x8341, width: 10, glyphAbs: 0, entryAbs: 100 };
-    expect(() => writeFe12GlyphInPlace(buffer, slot, PATTERNS.checkerboard)).toThrow();
+    expect(() => writeFe12GlyphInPlace(buffer, slot, PATTERNS["checkerboard"])).toThrow();
   });
 
   it("writeFe12GlyphInPlace overwrites the raster and width when it fits", () => {
-    const original = encodeFe12Glyph(PATTERNS.checkerboard); // plenty of budget
+    const original = encodeFe12Glyph(PATTERNS["checkerboard"]); // plenty of budget
     const glyphAbs = 8; // a real entry table (0-7) sits before the glyph data, like the real format
     const buffer = new Uint8Array(glyphAbs + original.length + 32);
     buffer.set(original, glyphAbs);
     const entryAbs = 0;
     const slot = { code: 0x8341, width: 10, glyphAbs, entryAbs };
-    writeFe12GlyphInPlace(buffer, slot, PATTERNS.sparse, 6);
+    writeFe12GlyphInPlace(buffer, slot, PATTERNS["sparse"], 6);
     const { raster } = decodeFe12Glyph(buffer, glyphAbs);
-    expect(raster).toEqual(PATTERNS.sparse);
+    expect(raster).toEqual(PATTERNS["sparse"]);
     const view = new DataView(buffer.buffer);
     expect(view.getUint16(entryAbs + 2, true)).toBe(6);
   });

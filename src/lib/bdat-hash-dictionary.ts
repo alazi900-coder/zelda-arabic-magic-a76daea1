@@ -40,17 +40,15 @@ export function murmur3_32(key: string, seed: number = 0): number {
   // Tail
   let k1 = 0;
   const tailStart = nblocks * 4;
-  switch (len & 3) {
-    case 3: k1 ^= data[tailStart + 2] << 16;
-    // falls through
-    case 2: k1 ^= data[tailStart + 1] << 8;
-    // falls through
-    case 1:
-      k1 ^= data[tailStart];
-      k1 = Math.imul(k1, c1) >>> 0;
-      k1 = ((k1 << 15) | (k1 >>> 17)) >>> 0;
-      k1 = Math.imul(k1, c2) >>> 0;
-      h1 = (h1 ^ k1) >>> 0;
+  const tailLen = len & 3;
+  if (tailLen === 3) k1 ^= data[tailStart + 2] << 16;
+  if (tailLen >= 2) k1 ^= data[tailStart + 1] << 8;
+  if (tailLen >= 1) {
+    k1 ^= data[tailStart];
+    k1 = Math.imul(k1, c1) >>> 0;
+    k1 = ((k1 << 15) | (k1 >>> 17)) >>> 0;
+    k1 = Math.imul(k1, c2) >>> 0;
+    h1 = (h1 ^ k1) >>> 0;
   }
 
   // Finalization

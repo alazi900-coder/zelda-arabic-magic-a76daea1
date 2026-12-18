@@ -1,6 +1,6 @@
 /** STYLE: قسم أداة داخلي هادئ؛ يوضح حدود الاستيراد بصدق ويحافظ على المصدر الأصلي بلا تنفيذ أو بناء تجريبي. */
 import { useCallback, useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "@/lib/router-compat";
 import { ArrowRight, FileCode2, Loader2, ShieldCheck } from "lucide-react";
 import { toast } from "sonner";
 import { idbGet, idbSet } from "@/lib/idb-storage";

@@ -1,6 +1,6 @@
 // بطاقة Kingdom Hearts تستخدم غلاف Final Mix الحقيقي بموضع علوي واضح، مع تدرّج داكن ثابت يحافظ على قراءة النص فوق الصورة على الهاتف.
 import { useEffect, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link } from "@/lib/router-compat";
 import { Sparkles, Activity } from "lucide-react";
 import { APP_VERSION } from "@/lib/version";
 import ChangelogCard from "@/components/ChangelogCard";

@@ -66,8 +66,8 @@ export function exportTwomJson(entries: ExtractedEntry[], translations: Record<s
     const translation = translations[`${e.msbtFile}:${e.index}`] ?? "";
     if (translation.trim() && !validateTwomTags(e.original, translation).valid) bad.push(e.label);
     const row = { ...(e.twomRow ?? { id: `twom-stories/${e.label}`, key: e.label, index: e.index, source: e.original }) };
-    row.translation = translation;
-    if ("status" in row || !e.twomRow) row.status = translation.trim() ? "translated" : "untranslated";
+    row["translation"] = translation;
+    if ("status" in row || !e.twomRow) row["status"] = translation.trim() ? "translated" : "untranslated";
     return row;
   });
   if (bad.length) throw new Error(`الرموز التقنية غير سليمة في ${bad.length} سطر، أولها: ${bad[0]}. شغّل «الفحص العميق» لإصلاحها ثم صدّر مجدداً.`);

@@ -6,7 +6,7 @@ import getGlossary from "./tools/get-glossary";
 
 // Direct supabase.co host is required for the OAuth issuer — the runtime
 // SUPABASE_URL may be a proxy. Built from the project ref at build time.
-const projectRef = import.meta.env.VITE_SUPABASE_PROJECT_ID ?? "project-ref-unset";
+const projectRef = import.meta.env["VITE_SUPABASE_PROJECT_ID"] ?? "project-ref-unset";
 
 export default defineMcp({
   name: "arabic-translation-tool-mcp",

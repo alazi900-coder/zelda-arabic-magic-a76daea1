@@ -118,5 +118,9 @@
     "@types/pako": "^2.0.4"
   },
   "version": "0.0.0",
-  "packageManager": "pnpm@11.21.0"
+  "packageManager": "pnpm@11.21.0",
+  "workspaces": ["."],
+  "patchedDependencies": {
+    "unityfs-js": "patches/unityfs-js.patch"
+  }
 }

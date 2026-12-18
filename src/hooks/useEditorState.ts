@@ -2071,7 +2071,7 @@ export function useEditorState() {
     pinnedKeys,
   });
   const [clearUndoBackup, setClearUndoBackup] = useState<Record<string, string> | null>(null);
-  const clearUndoTimerRef = useRef<ReturnType<typeof setTimeout>>();
+  const clearUndoTimerRef = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
 
   const handleClearTranslations = useCallback((scope: 'all' | 'filtered') => {
     if (!state) return;

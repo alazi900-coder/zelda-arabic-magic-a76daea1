@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "@/lib/router-compat";
 import { FileJson, Loader2 } from "lucide-react";
 import { toast } from "sonner";
 import { idbSet } from "@/lib/idb-storage";

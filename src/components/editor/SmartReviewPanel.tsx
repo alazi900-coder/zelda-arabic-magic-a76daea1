@@ -123,7 +123,7 @@ const SmartReviewPanel: React.FC<SmartReviewPanelProps> = ({
             </div>
           )}
           {activeFindings.map((f, idx) => {
-            const cfg = TYPE_CONFIG[f.type] || TYPE_CONFIG.naturalness;
+            const cfg = TYPE_CONFIG[f.type] || TYPE_CONFIG["naturalness"];
             return (
               <div key={`${f.key}-${idx}`} className="p-3 rounded-lg border border-border bg-background/50 space-y-2">
                 <div className="flex items-start justify-between gap-2">

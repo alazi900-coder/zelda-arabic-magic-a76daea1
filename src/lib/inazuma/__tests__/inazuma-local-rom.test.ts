@@ -11,7 +11,7 @@ import { INAZUMA_CATEGORIES, categorizeInazumaEntry } from "../inazuma-categorie
 import { findNdsFile, ndsFiles } from "@/lib/nds/nds-rom";
 import { patchInazumaRtl } from "../inazuma-rtl-patch";
 
-const path = process.env.INAZUMA_TEST_ROM;
+const path = process.env["INAZUMA_TEST_ROM"];
 
 describe.skipIf(!path)("Inazuma Eleven (Europe) cartridge", () => {
   const rom = () => new Uint8Array(readFileSync(path!));

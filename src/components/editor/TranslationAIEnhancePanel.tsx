@@ -698,36 +698,36 @@ const TranslationAIEnhancePanel: React.FC<TranslationAIEnhancePanelProps> = ({
         const newSuggestions: EnhanceSuggestion[] = [];
         const newIssues: GrammarIssue[] = [];
         for (const r of data.results as Array<Record<string, string>>) {
-          const original = r.original || "";
-          const previous = r.current || r.translation || "";
-          const suggested = r.suggested || r.suggestion || "";
+          const original = r["original"] || "";
+          const previous = r["current"] || r["translation"] || "";
+          const suggested = r["suggested"] || r["suggestion"] || "";
           if (!isSafeToApply(original, previous, suggested)) continue;
-          if (r.category === "style") {
-            if (allSuggestions.some(x => x.key === r.key) || newSuggestions.some(x => x.key === r.key)) continue;
+          if (r["category"] === "style") {
+            if (allSuggestions.some(x => x.key === r["key"]) || newSuggestions.some(x => x.key === r["key"])) continue;
             newSuggestions.push({
-              key: r.key,
+              key: r["key"],
               original,
               current: previous,
               suggested,
               alternatives: ((r as unknown as { alternatives?: string[] }).alternatives || [])
                 .filter(alt => isSafeToApply(original, previous, alt)),
-              reason: r.issue || r.reason || "تحسين صياغة",
-              detail: r.detail || "",
-              fixExplanation: r.fixExplanation || "",
-              type: (r.type as EnhanceSuggestion["type"]) || "style",
+              reason: r["issue"] || r["reason"] || "تحسين صياغة",
+              detail: r["detail"] || "",
+              fixExplanation: r["fixExplanation"] || "",
+              type: (r["type"] as EnhanceSuggestion["type"]) || "style",
             });
           } else {
-            if (allIssues.some(x => x.key === r.key) || newIssues.some(x => x.key === r.key)) continue;
+            if (allIssues.some(x => x.key === r["key"]) || newIssues.some(x => x.key === r["key"])) continue;
             newIssues.push({
-              key: r.key,
+              key: r["key"],
               original,
               translation: previous,
-              issue: r.issue || "إصلاح قواعديّ + صياغة",
+              issue: r["issue"] || "إصلاح قواعديّ + صياغة",
               suggestion: suggested,
-              severity: r.severity as GrammarIssue["severity"],
-              detail: r.detail || "",
-              fixExplanation: r.fixExplanation || "",
-              category: r.category as GrammarIssue["category"],
+              severity: r["severity"] as GrammarIssue["severity"],
+              detail: r["detail"] || "",
+              fixExplanation: r["fixExplanation"] || "",
+              category: r["category"] as GrammarIssue["category"],
             });
           }
         }
@@ -843,13 +843,13 @@ const TranslationAIEnhancePanel: React.FC<TranslationAIEnhancePanelProps> = ({
       const rawList: Array<Record<string, unknown>> =
         (mode === "enhance" ? data.suggestions : mode === "grammar" ? data.issues : data.results) as Array<Record<string, unknown>> || [];
       const safeList = rawList.flatMap((item) => {
-        const original = typeof item.original === "string" ? item.original : "";
-        const previous = typeof item.current === "string" ? item.current : typeof item.translation === "string" ? item.translation : "";
-        const suggestion = typeof item.suggested === "string" ? item.suggested : typeof item.suggestion === "string" ? item.suggestion : "";
+        const original = typeof item["original"] === "string" ? item["original"] : "";
+        const previous = typeof item["current"] === "string" ? item["current"] : typeof item["translation"] === "string" ? item["translation"] : "";
+        const suggestion = typeof item["suggested"] === "string" ? item["suggested"] : typeof item["suggestion"] === "string" ? item["suggestion"] : "";
         if (!isSafeToApply(original, previous, suggestion)) return [];
-        const alternatives = Array.isArray(item.alternatives)
-          ? item.alternatives.filter((alt): alt is string => typeof alt === "string" && isSafeToApply(original, previous, alt))
-          : item.alternatives;
+        const alternatives = Array.isArray(item["alternatives"])
+          ? item["alternatives"].filter((alt): alt is string => typeof alt === "string" && isSafeToApply(original, previous, alt))
+          : item["alternatives"];
         return [{ ...item, ...(alternatives ? { alternatives } : {}) }];
       });
       const byKey = new Map(

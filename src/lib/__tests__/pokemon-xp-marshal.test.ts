@@ -44,7 +44,7 @@ describe("Pokémon Essentials — technical commands", () => {
       msbtFile: "pokemon-xp/section-0",
       original: "Hello \\PN \\v[1] \\c[2]",
     }]);
-    expect([...report.categories.escape_seq.keys()]).toEqual(["\\PN", "\\v[1]", "\\c[2]"]);
+    expect([...report.categories["escape_seq"].keys()]).toEqual(["\\PN", "\\v[1]", "\\c[2]"]);
   });
 
   it("requires every Essentials command to remain literal and ordered", () => {

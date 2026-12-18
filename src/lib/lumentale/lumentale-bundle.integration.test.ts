@@ -4,7 +4,7 @@ import { readFile } from "node:fs/promises";
 import { describe, expect, test } from "vitest";
 import { extractLumenTaleEntries } from "./lumentale-editor-bridge";
 
-const bundlePath = process.env.LUMENTALE_BUNDLE_PATH;
+const bundlePath = process.env["LUMENTALE_BUNDLE_PATH"];
 const bundleTest = bundlePath && existsSync(bundlePath) ? test : test.skip;
 
 describe("LumenTale English Unity localization bundle", () => {

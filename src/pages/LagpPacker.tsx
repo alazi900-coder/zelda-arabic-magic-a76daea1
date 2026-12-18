@@ -8,7 +8,7 @@
  *   4. Remove the route + Home link entries.
  */
 
-import { Link } from "react-router-dom";
+import { Link } from "@/lib/router-compat";
 import { ArrowLeft, PackageOpen, Package, FileJson, Info } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { LagpPackerButtons } from "@/components/lagp/LagpPackerButtons";

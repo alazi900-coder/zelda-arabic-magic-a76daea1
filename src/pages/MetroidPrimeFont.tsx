@@ -1,5 +1,5 @@
 import { useState, useCallback, useRef, useEffect, useMemo } from "react";
-import { Link } from "react-router-dom";
+import { Link } from "@/lib/router-compat";
 import { Upload, Loader2, ArrowRight, CheckCircle2, XCircle, Download } from "lucide-react";
 import { toast } from "sonner";
 import JSZip from "jszip";

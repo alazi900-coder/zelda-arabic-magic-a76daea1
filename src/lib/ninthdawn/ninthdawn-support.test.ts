@@ -145,7 +145,7 @@ describe("the suggestion gate runs on both sides", () => {
 // Optional local fixture: no game data is committed or uploaded. Run with
 // NINTHDAWN_TEST_JSON=/path/to/9th-Dawn-Remake.json to check the tag pattern
 // against every entry of a real export, not just the samples above.
-const fixturePath = process.env.NINTHDAWN_TEST_JSON;
+const fixturePath = process.env["NINTHDAWN_TEST_JSON"];
 describe.skipIf(!fixturePath)("the real export", () => {
   it("has technical_tokens fully explained by NINTHDAWN_TAG_RE for every entry", () => {
     const doc = JSON.parse(readFileSync(fixturePath!, "utf8")) as {

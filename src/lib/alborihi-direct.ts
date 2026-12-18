@@ -9,9 +9,9 @@ import {
   unmaskPokemonXpTechnicalTokens,
   validatePokemonXpTechnicalTokens,
 } from '@/lib/pokemon-xp/pokemon-xp-rules';
-import { getEdgeFunctionUrl, getSupabaseHeaders } from '@/lib/supabase-edge';
+const getSupabaseHeaders = (): Record<string, string> => ({ 'Content-Type': 'application/json' });
 
-const ALBORIHI_PROXY_URL = () => getEdgeFunctionUrl('alborihi-proxy');
+const ALBORIHI_PROXY_URL = () => '/api/alborihi-proxy';
 /** Only covers a first run before the account's live catalogue has been fetched. */
 export const ALBORIHI_DEFAULT_MODEL = "gemini-3.6-flash";
 

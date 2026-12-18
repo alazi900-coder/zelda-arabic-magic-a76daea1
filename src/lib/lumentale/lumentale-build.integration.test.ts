@@ -15,7 +15,7 @@ import {
   lumentaleTechnicalTokens,
 } from "./lumentale-editor-bridge";
 
-const bundlePath = process.env.LUMENTALE_BUNDLE_PATH;
+const bundlePath = process.env["LUMENTALE_BUNDLE_PATH"];
 const bundleTest = bundlePath && existsSync(bundlePath) ? test : test.skip;
 
 describe("LumenTale verified bundle build", () => {
@@ -45,7 +45,7 @@ describe("LumenTale verified bundle build", () => {
     ) as ArrayBuffer;
     const rebuiltManager = await load(rebuilt, { unityRevision: "2022.3.62f2" });
     expect(rebuiltManager.bundleFile.flags.compressionType).toBe(3);
-    expect(rebuiltManager.bundleFile.blockInfo.every((block) => block.flags.compressionType === 3)).toBe(true);
+    expect(rebuiltManager.bundleFile.blockInfo.every((block: { flags: { compressionType: number } }) => block.flags.compressionType === 3)).toBe(true);
     const reopened = await extractLumenTaleEntries(rebuilt);
     expect(reopened.tables).toHaveLength(30);
     expect(reopened.entries).toHaveLength(extracted.entries.length);

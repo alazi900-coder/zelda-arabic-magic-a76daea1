@@ -99,12 +99,12 @@ describe("stripNewlinesInValues", () => {
 
   it("passes non-string values through unchanged", () => {
     const out = stripNewlinesInValues({ a: 42 as unknown as string });
-    expect(out.a).toBe(42 as unknown as string);
+    expect(out["a"]).toBe(42 as unknown as string);
   });
 
   it("preserves placeholders ⟪T0⟫ and TAG_n verbatim", () => {
     const out = stripNewlinesInValues({ a: "Hi ⟪T0⟫\nTAG_1" });
-    expect(out.a).toBe("Hi ⟪T0⟫ TAG_1");
+    expect(out["a"]).toBe("Hi ⟪T0⟫ TAG_1");
   });
 });
 

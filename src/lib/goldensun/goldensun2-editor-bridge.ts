@@ -213,19 +213,19 @@ function isRow(v: unknown): v is Record<string, unknown> {
 export function parseGoldenSun2Catalog(value: unknown): GoldenSun2Catalog {
   const rows = Array.isArray(value)
     ? value
-    : isRow(value) && Array.isArray(value.entries) ? value.entries : null;
+    : isRow(value) && Array.isArray(value["entries"]) ? value["entries"] : null;
   if (!rows || rows.length === 0 || rows.length > GOLDENSUN2_CATALOG_MAX_ENTRIES)
     throw new Error("الكتالوج يجب أن يحتوي على 1 إلى 30000 نص مع المصدر الأصلي");
   const used = new Set<number>();
   const parsed: GoldenSun2CatalogRow[] = rows.map((row: unknown, i: number) => {
     if (!isRow(row)) throw new Error(`سجل غير صالح عند السطر ${i + 1}`);
-    const idx = row.index ?? row.id ?? i;
-    const source = row.original ?? row.source;
+    const idx = row["index"] ?? row["id"] ?? i;
+    const source = row["original"] ?? row["source"];
     if (typeof idx !== "number" || !Number.isSafeInteger(idx) || idx < 0 || idx > 999999 || used.has(idx))
       throw new Error(`معرّف مكرر أو غير صالح في السجل ${i + 1}`);
     if (typeof source !== "string" || !source.length || source.length > 10000 || WRONG_ESCAPE.test(source) || WRONG_GS2.test(source))
       throw new Error(`النص الإنجليزي الأصلي مفقود أو طويل جدًا في السجل ${i + 1}`);
-    const translation = row.translation ?? row.arabic;
+    const translation = row["translation"] ?? row["arabic"];
     if (translation !== undefined && (typeof translation !== "string" || translation.length > 10000))
       throw new Error(`ترجمة غير صالحة في السجل ${i + 1}`);
     if (translation && !validateGoldenSun2Translation(source, translation).valid)

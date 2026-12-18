@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link } from "@/lib/router-compat";
 import { ArrowLeft, ArrowUpLeft, BookOpen, FolderOpen, Gamepad2, Search, ShieldCheck, Sparkles, X } from "lucide-react";
 import { LIBRARY_CATEGORIES, LIBRARY_GAMES, type LibraryCategory } from "@/lib/game-library";
 import { getWorkspaceProgress, type WorkspaceProgress } from "@/lib/game-workspace";
@@ -120,7 +120,7 @@ export default function GameLibrary() {
               const state = progress[game.id];
               const percent = state?.total ? Math.min(100, state.translated / state.total * 100) : 0;
               return (
-                <Link to={`/games/${game.id}`} key={game.id} className="group min-w-0 overflow-hidden rounded-2xl border border-border bg-card transition-all duration-200 hover:-translate-y-0.5 hover:border-primary/45 hover:shadow-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                <Link to={`/games/${game.id}`} key={game.id} className="group min-w-0 overflow-hidden rounded-2xl border border-border bg-card transition-all duration-200 hover:-translate-y-0.5 hover:border-primary/45 hover:shadow-xl focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary">
                   <div className="relative h-36 overflow-hidden" style={{ backgroundImage: `linear-gradient(120deg,${game.colors[0]},${game.colors[1]})` }}>
                     {covers[game.id] && <img src={covers[game.id]} loading="lazy" alt="" className="absolute inset-0 h-full w-full object-cover opacity-65 transition-transform duration-500 group-hover:scale-105" />}
                     <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/10 to-transparent" />

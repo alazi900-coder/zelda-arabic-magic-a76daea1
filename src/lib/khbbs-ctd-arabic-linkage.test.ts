@@ -13,7 +13,7 @@ const embeddedModelReportPath = "/home/ubuntu/khbbs-font-work/audit-final/font-a
 const embeddedFontPath = "/home/ubuntu/zelda-arabic-magic-original/src/assets/Font.arabic.arc";
 const outputPath = "/home/ubuntu/khbbs-font-work/audit-final/ctd-arabic-linkage-v4-raster-d.json";
 const words = ["سلام", "مرحبا", "العالم", "بداية", "الشمس", "مكتبة"];
-const runExternalFontAudit = process.env.KHBBS_EXTERNAL_FONT_AUDIT === "1";
+const runExternalFontAudit = process.env["KHBBS_EXTERNAL_FONT_AUDIT"] === "1";
 
 function hex(value: number, width: number): string {
   return `0x${value.toString(16).toUpperCase().padStart(width, "0")}`;

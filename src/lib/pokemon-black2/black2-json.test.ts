@@ -59,8 +59,8 @@ describe("Pokémon Black 2 JSON safety", () => {
     expect(translations).toEqual({});
     const result = exportBlack2Json(document, entries, {});
     expect(result.entries[1].compressed).toBe(true);
-    expect(result.entries[1].attribute).toBe(2);
-    expect(result.metadata.source_rom_sha256).toBe("example-checksum");
+    expect(result.entries[1]["attribute"]).toBe(2);
+    expect(result.metadata["source_rom_sha256"]).toBe("example-checksum");
   });
 
   it("assigns every original bank to exactly one visible filter card", () => {

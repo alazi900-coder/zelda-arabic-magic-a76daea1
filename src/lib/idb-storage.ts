@@ -236,9 +236,9 @@ export async function importEditorStateBackup(file: File): Promise<BackupImportR
     }
 
     const obj = parsed as Record<string, unknown>;
-    const editorState = obj.editorState;
-    const originalTexts = obj.originalTexts;
-    const schemaVersion = typeof obj.schemaVersion === "number" ? obj.schemaVersion : undefined;
+    const editorState = obj["editorState"];
+    const originalTexts = obj["originalTexts"];
+    const schemaVersion = typeof obj["schemaVersion"] === "number" ? obj["schemaVersion"] : undefined;
 
     if (editorState === undefined && originalTexts === undefined) {
       return {

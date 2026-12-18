@@ -4,7 +4,7 @@ import { buildGoldenSunRom, detectGoldenSunLayout, extractGoldenSunEditorEntries
 import { hasArabicPresentationForms } from "@/lib/arabic-processing";
 
 // GOLDENSUN_ARABIC_ROM=/path/to/an-already-translated.gba -- a ROM the tool built.
-const romPath = process.env.GOLDENSUN_ARABIC_ROM;
+const romPath = process.env["GOLDENSUN_ARABIC_ROM"];
 describe.skipIf(!romPath || !existsSync(romPath))("re-opening a ROM the tool already translated", () => {
   const rom = () => new Uint8Array(readFileSync(romPath!));
 

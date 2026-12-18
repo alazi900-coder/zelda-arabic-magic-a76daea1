@@ -1,6 +1,6 @@
 /** GTA IV design: translate from american.gxt (plain English, no font quirks); building writes the translation into russian.gxt — the Russian-slot Arabic mod's own GXT, the only file whose font can draw Arabic. See gtaiv-editor-bridge.ts and gtaiv-ru-charmap.ts. */
 import { useCallback, useMemo, useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "@/lib/router-compat";
 import { ArrowRight, CheckCircle2, FileCode2, Loader2, Search, ShieldCheck } from "lucide-react";
 import { toast } from "sonner";
 import { gtaIvRawUnitsToString, inspectGtaIvGxt, parseGtaIvGxt, type GtaIvGxtSummary } from "@/lib/gtaiv/gxt-format";
@@ -166,7 +166,7 @@ export default function GtaIV() {
           </div>
 
           <div className="grid gap-3 md:grid-cols-[1fr_220px]">
-            <label className="relative block"><Search className="pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" /><input value={query} onChange={(event) => setQuery(event.target.value)} className="w-full rounded-lg border bg-background py-2 pr-10 pl-3 text-sm outline-none ring-primary focus:ring-2" placeholder="ابحث بالنص الإنجليزي أو CRC…" /></label>
+            <label className="relative block"><Search className="pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" /><input value={query} onChange={(event) => setQuery(event.target.value)} className="w-full rounded-lg border bg-background py-2 pr-10 pl-3 text-sm outline-hidden ring-primary focus:ring-2" placeholder="ابحث بالنص الإنجليزي أو CRC…" /></label>
             <select value={selectedTable} onChange={(event) => setSelectedTable(event.target.value)} className="rounded-lg border bg-background px-3 py-2 text-sm"><option value="ALL">كل الجداول</option>{tables.map((table) => <option key={table} value={table}>{table}</option>)}</select>
           </div>
           <p className="text-xs text-muted-foreground">{filteredRows.length.toLocaleString("ar")} نتيجة. يعرض الجدول أول {visibleRows.length.toLocaleString("ar")} نتيجة فقط للحفاظ على سرعة الصفحة.</p>

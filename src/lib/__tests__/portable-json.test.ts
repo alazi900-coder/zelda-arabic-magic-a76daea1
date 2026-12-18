@@ -108,7 +108,7 @@ describe("portable JSON conflicts", () => {
   });
 });
 
-const fixturePath = process.env.GTASA_TEST_JSON;
+const fixturePath = process.env["GTASA_TEST_JSON"];
 describe.skipIf(!fixturePath)("the real GTA San Andreas export", () => {
   it("imports every translated line and exports it back unchanged", () => {
     const raw = readFileSync(fixturePath!, "utf8");

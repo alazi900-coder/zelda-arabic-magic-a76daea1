@@ -1,0 +1,100 @@
+{
+ "functions": [
+  {
+   "name": "alborihi-proxy",
+   "classification": "internal-only",
+   "signal": "called from 1 src/ file; custom status + Retry-After -> server route",
+   "outcome": "migrated"
+  },
+  {
+   "name": "translate-entries",
+   "classification": "internal-only",
+   "signal": "called from 7 src/ files; not yet translated",
+   "outcome": "left"
+  },
+  {
+   "name": "enhance-translations",
+   "classification": "internal-only",
+   "signal": "called from 3 src/ files; not yet translated",
+   "outcome": "left"
+  },
+  {
+   "name": "review-translations",
+   "classification": "internal-only",
+   "signal": "called from 3 src/ files; not yet translated",
+   "outcome": "left"
+  },
+  {
+   "name": "context-suggest",
+   "classification": "internal-only",
+   "signal": "called from 2 src/ files; not yet translated",
+   "outcome": "left"
+  },
+  {
+   "name": "translation-tools",
+   "classification": "internal-only",
+   "signal": "called from 2 src/ files; not yet translated",
+   "outcome": "left"
+  },
+  {
+   "name": "check-consistency",
+   "classification": "internal-only",
+   "signal": "called from 1 src/ file; not yet translated",
+   "outcome": "left"
+  },
+  {
+   "name": "fix-mixed-language",
+   "classification": "internal-only",
+   "signal": "called from 1 src/ file; not yet translated",
+   "outcome": "left"
+  },
+  {
+   "name": "improve-line-splits",
+   "classification": "internal-only",
+   "signal": "called from 1 src/ file; not yet translated",
+   "outcome": "left"
+  },
+  {
+   "name": "proofread-bundled",
+   "classification": "internal-only",
+   "signal": "called from 1 src/ file; not yet translated",
+   "outcome": "left"
+  },
+  {
+   "name": "smart-tag-fix",
+   "classification": "internal-only",
+   "signal": "called from 1 src/ file; not yet translated",
+   "outcome": "left"
+  },
+  {
+   "name": "translation-analysis",
+   "classification": "internal-only",
+   "signal": "called from 1 src/ file; not yet translated",
+   "outcome": "left"
+  },
+  {
+   "name": "mcp",
+   "classification": "MCP server",
+   "signal": "imports @lovable.dev/mcp-js, fixed URL",
+   "outcome": "left"
+  },
+  {
+   "name": "arabize",
+   "classification": "unknown",
+   "signal": "no internal call sites, no signature",
+   "outcome": "left"
+  },
+  {
+   "name": "arabize-xenoblade",
+   "classification": "unknown",
+   "signal": "no internal call sites, no signature",
+   "outcome": "left"
+  },
+  {
+   "name": "font-proxy",
+   "classification": "unknown",
+   "signal": "no internal call sites, no signature",
+   "outcome": "left"
+  }
+ ]
+}

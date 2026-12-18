@@ -40,11 +40,11 @@ function isStringArray(value: unknown): value is string[] {
 
 function isEntries(value: unknown): value is ExtractedEntry[] {
   return Array.isArray(value) && value.every((entry) => isRecord(entry)
-    && typeof entry.msbtFile === "string"
-    && typeof entry.index === "number"
-    && typeof entry.label === "string"
-    && typeof entry.original === "string"
-    && typeof entry.maxBytes === "number");
+    && typeof entry["msbtFile"] === "string"
+    && typeof entry["index"] === "number"
+    && typeof entry["label"] === "string"
+    && typeof entry["original"] === "string"
+    && typeof entry["maxBytes"] === "number");
 }
 
 function isTranslations(value: unknown): value is Record<string, string> {
@@ -100,18 +100,18 @@ export type EditorWorkspaceBackupParseResult =
 /** يرفض أي ملف لا يطابق المخطط قبل أن يسمح للواجهة بكتابة حالة المحرر. */
 export function parseEditorWorkspaceBackup(value: unknown): EditorWorkspaceBackupParseResult {
   if (!isRecord(value)) return { ok: false, reason: "ملف النسخة الاحتياطية ليس كائناً صالحاً" };
-  if (value.format !== EDITOR_WORKSPACE_BACKUP_FORMAT || value.version !== EDITOR_WORKSPACE_BACKUP_VERSION) {
+  if (value["format"] !== EDITOR_WORKSPACE_BACKUP_FORMAT || value["version"] !== EDITOR_WORKSPACE_BACKUP_VERSION) {
     return { ok: false, reason: "صيغة النسخة الاحتياطية أو إصدارها غير مدعوم" };
   }
-  if (typeof value.exportedAt !== "string" || typeof value.appVersion !== "string" || typeof value.sourceGame !== "string") {
+  if (typeof value["exportedAt"] !== "string" || typeof value["appVersion"] !== "string" || typeof value["sourceGame"] !== "string") {
     return { ok: false, reason: "بيانات تعريف النسخة الاحتياطية غير مكتملة" };
   }
-  if (!isRecord(value.editorState)) return { ok: false, reason: "حالة المحرر مفقودة" };
+  if (!isRecord(value["editorState"])) return { ok: false, reason: "حالة المحرر مفقودة" };
 
-  const stored = value.editorState;
-  if (!isEntries(stored.entries) || !isTranslations(stored.translations)
-    || !isStringArray(stored.protectedEntries) || !isStringArray(stored.technicalBypass)
-    || !isStringArray(stored.clearedKeys)) {
+  const stored = value["editorState"];
+  if (!isEntries(stored["entries"]) || !isTranslations(stored["translations"])
+    || !isStringArray(stored["protectedEntries"]) || !isStringArray(stored["technicalBypass"])
+    || !isStringArray(stored["clearedKeys"])) {
     return { ok: false, reason: "بيانات الترجمات في النسخة الاحتياطية غير صالحة" };
   }
 
@@ -120,18 +120,18 @@ export function parseEditorWorkspaceBackup(value: unknown): EditorWorkspaceBacku
     backup: {
       format: EDITOR_WORKSPACE_BACKUP_FORMAT,
       version: EDITOR_WORKSPACE_BACKUP_VERSION,
-      exportedAt: value.exportedAt,
-      appVersion: value.appVersion,
-      sourceGame: value.sourceGame,
+      exportedAt: value["exportedAt"],
+      appVersion: value["appVersion"],
+      sourceGame: value["sourceGame"],
       editorState: {
-        entries: stored.entries,
-        translations: stored.translations,
-        protectedEntries: stored.protectedEntries,
-        technicalBypass: stored.technicalBypass,
-        clearedKeys: stored.clearedKeys,
+        entries: stored["entries"],
+        translations: stored["translations"],
+        protectedEntries: stored["protectedEntries"],
+        technicalBypass: stored["technicalBypass"],
+        clearedKeys: stored["clearedKeys"],
       },
       // مساحة العمل غير الموثوقة تمر عبر مرشحها القائم؛ القيم الغريبة تعود إلى الآمن.
-      workspace: readEditorWorkspace(value.workspace ?? defaultEditorWorkspace()),
+      workspace: readEditorWorkspace(value["workspace"] ?? defaultEditorWorkspace()),
     },
   };
 }

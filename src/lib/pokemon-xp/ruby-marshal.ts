@@ -187,7 +187,7 @@ class Reader {
     const className = this.readSymbolOrReference();
     const count = this.readLong();
     if (count < 0 || count > 4096) throw this.fail("عدد خصائص كائن غير صالح");
-    const object = this.track({ kind: "object", className, ivars: {} });
+    const object = this.track({ kind: "object", className, ivars: {} as Record<string, RubyMarshalValue> });
     for (let index = 0; index < count; index++) object.ivars[this.readSymbolOrReference()] = this.readValue(depth);
     return object;
   }

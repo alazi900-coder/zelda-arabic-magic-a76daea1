@@ -1,5 +1,5 @@
 import { useCallback, useMemo, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link } from "@/lib/router-compat";
 import { ArrowRight, Package, Loader2, Download, Type, FlaskConical } from "lucide-react";
 import { toast } from "sonner";
 import {

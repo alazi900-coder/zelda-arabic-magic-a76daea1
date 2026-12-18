@@ -4,7 +4,7 @@
  */
 
 import { type ChangeEvent, useCallback, useMemo, useRef, useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "@/lib/router-compat";
 import { AlertTriangle, ArrowLeft, CheckSquare, ChevronDown, ClipboardCopy, Download, FileArchive, FileDown, FilePenLine, FileSearch, Files, FolderOpen, Image, Loader2, Search, Square, Type, Unlock, Upload } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { discoverKHBbs0CtdEntries, indexKHBbsDatFiles, formatBbsBytes, formatBbsHash, getBbsEntryFilename, readBbsArchiveEntry, type BbsArchiveEntry, type BbsArchiveIndex } from "@/lib/khbbs-bbsa";
@@ -504,7 +504,7 @@ export default function KingdomHeartsFiles() {
 
             <div className="rounded-2xl border border-border bg-card/60 p-3 md:p-4">
               <div className="flex flex-col gap-3 md:flex-row">
-                <label className="flex min-w-0 flex-1 items-center gap-2 rounded-xl border border-border bg-background px-3"><Search className="h-4 w-4 shrink-0 text-muted-foreground" /><input value={query} onChange={(event) => setQuery(event.target.value)} className="h-10 min-w-0 flex-1 bg-transparent text-sm outline-none" placeholder="ابحث في المسار أو الامتداد أو رقم التجزئة مثل 0x…" /></label>
+                <label className="flex min-w-0 flex-1 items-center gap-2 rounded-xl border border-border bg-background px-3"><Search className="h-4 w-4 shrink-0 text-muted-foreground" /><input value={query} onChange={(event) => setQuery(event.target.value)} className="h-10 min-w-0 flex-1 bg-transparent text-sm outline-hidden" placeholder="ابحث في المسار أو الامتداد أو رقم التجزئة مثل 0x…" /></label>
                 <select value={extension} disabled={ctdChecking} onChange={(event) => setExtension(event.target.value)} className="h-12 rounded-xl border border-border bg-background px-3 text-sm disabled:cursor-wait disabled:opacity-60"><option value="all">كل الامتدادات</option><option value="ctd">ملفات CTD (.ctd)</option>{extensions.map((item) => <option key={item} value={item}>.{item}</option>)}</select>
               </div>
               <div className="mt-3 flex flex-wrap items-center gap-2">

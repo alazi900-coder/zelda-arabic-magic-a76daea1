@@ -17,7 +17,7 @@ const DebouncedInput = memo(({ value, onChange, onLiveChange, placeholder, class
   manualCommit?: boolean;
 }) => {
   const [localValue, setLocalValue] = useState(value);
-  const timerRef = useRef<ReturnType<typeof setTimeout>>();
+  const timerRef = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   const localRef = useRef(value);
   const onChangeRef = useRef(onChange);
   const committedRef = useRef(value);

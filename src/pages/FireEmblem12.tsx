@@ -5,7 +5,7 @@
  * rewrites every edited text file, using the cartridge's own unused padding
  * space for anything that grew — see nds-rom-builder.ts. */
 import { useCallback, useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "@/lib/router-compat";
 import { ArrowRight, CheckCircle2, FileCode2, Loader2, ShieldCheck } from "lucide-react";
 import { toast } from "sonner";
 import {

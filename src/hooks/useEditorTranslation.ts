@@ -129,39 +129,39 @@ export function useEditorTranslation({
   /** GMICLOUD alone uses its documented browser-safe CORS endpoint directly.
    * It is intentionally impossible for this branch to fall back to Gemini. */
   const requestTranslation = (payload: Record<string, unknown>, signal?: AbortSignal): Promise<Response> => {
-    if (payload.provider === 'gmicloud') {
+    if (payload["provider"] === 'gmicloud') {
       return requestGmiCloudDirect({
         apiKey: userGmiCloudKey,
-        model: typeof payload.aiModel === 'string' ? payload.aiModel : undefined,
-        entries: (payload.entries || []) as GmiCloudEntry[],
-        glossary: typeof payload.glossary === 'string' ? payload.glossary : undefined,
-        extraInstructions: typeof payload.extraInstructions === 'string' ? payload.extraInstructions : undefined,
-        game: typeof payload.game === 'string' ? payload.game : undefined,
+        model: typeof payload["aiModel"] === 'string' ? payload["aiModel"] : undefined,
+        entries: (payload["entries"] || []) as GmiCloudEntry[],
+        glossary: typeof payload["glossary"] === 'string' ? payload["glossary"] : undefined,
+        extraInstructions: typeof payload["extraInstructions"] === 'string' ? payload["extraInstructions"] : undefined,
+        game: typeof payload["game"] === 'string' ? payload["game"] : undefined,
         signal,
       });
     }
-    if (payload.provider === 'codecraft') {
+    if (payload["provider"] === 'codecraft') {
       // Straight from the browser, like GMICLOUD above: the Edge Function's
       // CodeCraft branch only exists in whatever version is deployed, and until
       // it is, every CodeCraft request falls through that function's final else
       // onto Gemini and fails naming a model the translator never chose.
       return requestCodeCraftDirect({
         apiKey: userCodeCraftKey,
-        model: typeof payload.aiModel === 'string' ? payload.aiModel : undefined,
-        entries: (payload.entries || []) as CodeCraftEntry[],
-        glossary: typeof payload.glossary === 'string' ? payload.glossary : undefined,
-        extraInstructions: typeof payload.extraInstructions === 'string' ? payload.extraInstructions : undefined,
-        game: typeof payload.game === 'string' ? payload.game : undefined,
+        model: typeof payload["aiModel"] === 'string' ? payload["aiModel"] : undefined,
+        entries: (payload["entries"] || []) as CodeCraftEntry[],
+        glossary: typeof payload["glossary"] === 'string' ? payload["glossary"] : undefined,
+        extraInstructions: typeof payload["extraInstructions"] === 'string' ? payload["extraInstructions"] : undefined,
+        game: typeof payload["game"] === 'string' ? payload["game"] : undefined,
         signal,
       });
     }
-    if (payload.provider === 'alborihi') {
+    if (payload["provider"] === 'alborihi') {
       return requestAlborihiDirect({
-        model: typeof payload.aiModel === 'string' ? payload.aiModel : undefined,
-        entries: (payload.entries || []) as AlborihiEntry[],
-        glossary: typeof payload.glossary === 'string' ? payload.glossary : undefined,
-        extraInstructions: typeof payload.extraInstructions === 'string' ? payload.extraInstructions : undefined,
-        game: typeof payload.game === 'string' ? payload.game : undefined,
+        model: typeof payload["aiModel"] === 'string' ? payload["aiModel"] : undefined,
+        entries: (payload["entries"] || []) as AlborihiEntry[],
+        glossary: typeof payload["glossary"] === 'string' ? payload["glossary"] : undefined,
+        extraInstructions: typeof payload["extraInstructions"] === 'string' ? payload["extraInstructions"] : undefined,
+        game: typeof payload["game"] === 'string' ? payload["game"] : undefined,
         signal,
       });
     }
@@ -327,7 +327,7 @@ export function useEditorTranslation({
       fetcher: async (payload) => {
         // === Cache lookup قبل الإرسال ===
         // نفلتر الـ entries: ما هو موجود في الكاش يُعاد فوراً، وما تبقّى يُرسل لـ AI.
-        const allEntries = (payload.entries as CoalescerEntry[]) || [];
+        const allEntries = (payload["entries"] as CoalescerEntry[]) || [];
         let translations: Record<string, string> = {};
         let entriesToSend = allEntries;
         let cacheHits = 0;

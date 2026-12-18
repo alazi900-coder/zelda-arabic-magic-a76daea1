@@ -8,7 +8,7 @@ import { readFile } from "node:fs/promises";
 import { describe, expect, test } from "vitest";
 import { extractLumenTaleEntries } from "./lumentale-editor-bridge";
 
-const artifactPath = process.env.LUMENTALE_ARTIFACT_PATH;
+const artifactPath = process.env["LUMENTALE_ARTIFACT_PATH"];
 const artifactTest = artifactPath && existsSync(artifactPath) ? test : test.skip;
 
 describe("LumenTale browser-built artifact", () => {

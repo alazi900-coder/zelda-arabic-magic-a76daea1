@@ -1,5 +1,5 @@
 import { useState, useCallback, useEffect } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "@/lib/router-compat";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Progress } from "@/components/ui/progress";
@@ -669,9 +669,8 @@ const XenobladeProcess = () => {
                 type="file"
                 multiple
                 className="hidden"
-                // @ts-expect-error - webkitdirectory is non-standard but widely supported
-                webkitdirectory=""
-                directory=""
+                // webkitdirectory is non-standard but widely supported
+                {...({ webkitdirectory: "", directory: "" } as Record<string, string>)}
                 onChange={e => { handleFileSelect(e.target.files); e.target.value = ''; }}
                 disabled={isProcessing}
               />

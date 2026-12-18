@@ -11,8 +11,8 @@ import path from "node:path";
 import { expect, test } from "vitest";
 import { buildLumenTaleBundle, extractLumenTaleEntries } from "./lumentale-editor-bridge";
 
-const sourcePath = process.env.LUMENTALE_BUNDLE_PATH;
-const outputPath = process.env.LUMENTALE_OUTPUT_PATH;
+const sourcePath = process.env["LUMENTALE_BUNDLE_PATH"];
+const outputPath = process.env["LUMENTALE_OUTPUT_PATH"];
 const enabled = Boolean(sourcePath && outputPath && existsSync(sourcePath));
 
 test.runIf(enabled)("writes a single English UI marker only after verified LZ4HC rebuild", async () => {

@@ -104,7 +104,7 @@ describe("twom-editor-bridge", () => {
     const { entries, translations } = importTwomJson(sampleDoc);
     const doc = exportTwomJson(entries, { ...translations, "twom/tw-ui/2:2": "موافق|XPadA|" });
     expect(Object.keys(doc)).toEqual(Object.keys(sampleDoc));
-    expect((doc as Record<string, unknown>).version).toBe("1.0.7");
+    expect((doc as Record<string, unknown>)["version"]).toBe("1.0.7");
     expect(doc.entries[2]).toEqual({ ...sampleDoc.entries[2], translation: "موافق|XPadA|", status: "translated" });
     expect(doc.entries[1]).toEqual(sampleDoc.entries[1]);
   });

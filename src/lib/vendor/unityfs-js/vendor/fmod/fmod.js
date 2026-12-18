@@ -5231,7 +5231,7 @@
                         }
                     }
                     addEventListener('message', Browser_setImmediate_messageHandler, true)
-                    setImmediate = function Browser_emulated_setImmediate(func) {
+                    globalThis.setImmediate = function Browser_emulated_setImmediate(func) {
                         setImmediates.push(func)
                         if (ENVIRONMENT_IS_WORKER) {
                             if (Module['setImmediates'] === undefined) Module['setImmediates'] = []

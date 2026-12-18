@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Link, useNavigate, useParams } from "react-router-dom";
+import { Link, useNavigate, useParams } from "@/lib/router-compat";
 import { ArrowLeft, ArrowRight, BookOpen, CheckCircle2, FileText, FolderOpen, Gamepad2, Loader2, LockKeyhole, NotebookPen, ShieldCheck, Wrench } from "lucide-react";
 import { AI_PROFILE_NAMES } from "@/lib/ai-game-profiles";
 import { findLibraryGame } from "@/lib/game-library";

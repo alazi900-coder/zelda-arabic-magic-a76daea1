@@ -6,7 +6,7 @@
  */
 
 import { ChangeEvent, PointerEvent, useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link } from "@/lib/router-compat";
 import JSZip from "jszip";
 import {
   ArrowLeft, CheckCircle2, Crop, Download, Eraser, FileImage, FolderArchive,

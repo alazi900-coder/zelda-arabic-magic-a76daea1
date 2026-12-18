@@ -1,5 +1,5 @@
 import { useState, useCallback, useEffect } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "@/lib/router-compat";
 import { Button } from "@/components/ui/button";
 import { Upload, ArrowRight, FileArchive, Download, Loader2, CheckCircle2, FileDown } from "lucide-react";
 import { toast } from "sonner";

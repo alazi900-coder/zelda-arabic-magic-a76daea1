@@ -158,7 +158,7 @@ describe("GTA San Andreas rules in the AI enhancement tool", () => {
 // Optional local fixture: no game data is committed. Run with
 // GTASA_TEST_JSON=/path/to/GTA-SA-Arabic-FINAL-17165.json to check the
 // guard, the bridge and the filters against every line of the real export.
-const fixturePath = process.env.GTASA_TEST_JSON;
+const fixturePath = process.env["GTASA_TEST_JSON"];
 describe.skipIf(!fixturePath)("the real export", () => {
   const rows = () => JSON.parse(readFileSync(fixturePath!, "utf8")) as { table: string; hash: string; source: string; arabic: string }[];
   it("keeps every token of every line in its finished Arabic", () => {

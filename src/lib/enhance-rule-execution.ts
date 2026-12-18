@@ -55,10 +55,10 @@ export function isFindingAllowedByRules(
   mode: Mode,
   activeDetectIds: ReadonlySet<string>,
 ): boolean {
-  const explicit = typeof finding.rule_id === "string" ? finding.rule_id
-    : typeof finding.ruleId === "string" ? finding.ruleId : "";
+  const explicit = typeof finding["rule_id"] === "string" ? finding["rule_id"]
+    : typeof finding["ruleId"] === "string" ? finding["ruleId"] : "";
   if (explicit) return activeDetectIds.has(explicit);
-  const raw = mode === "grammar" ? finding.category : finding.type;
+  const raw = mode === "grammar" ? finding["category"] : finding["type"];
   const id = typeof raw === "string" ? raw : "";
   const known = mode === "grammar" ? CATEGORY_RULE_IDS[id] : TYPE_RULE_IDS[id];
   return !!known?.some(ruleId => activeDetectIds.has(ruleId));

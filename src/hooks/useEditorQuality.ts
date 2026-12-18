@@ -233,7 +233,7 @@ export function useEditorQuality({ state }: UseEditorQualityProps) {
   const [qualityStats, setQualityStats] = useState<QualityStats>({ tooLong: 0, nearLimit: 0, missingTags: 0, placeholderMismatch: 0, total: 0, problemKeys: new Set<string>(), damagedTags: 0, tagOrderMismatch: 0, damagedTagKeys: new Set<string>(), missingTagKeys: new Set<string>(), tagOrderKeys: new Set<string>() });
   const [needsImproveCount, setNeedsImproveCount] = useState<NeedsImproveCount>({ total: 0, tooShort: 0, tooLong: 0, stuck: 0, mixed: 0 });
   const [translatedCount, setTranslatedCount] = useState(0);
-  const combinedStatsTimerRef = useRef<ReturnType<typeof setTimeout>>();
+  const combinedStatsTimerRef = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   const cacheRef = useRef<Map<string, EntryCacheResult>>(new Map());
   const abortRef = useRef(false);
 

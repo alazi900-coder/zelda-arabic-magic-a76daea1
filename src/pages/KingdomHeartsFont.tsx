@@ -4,7 +4,7 @@
  */
 
 import { ChangeEvent, useMemo, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link } from "@/lib/router-compat";
 import { AlertTriangle, ArrowLeft, CheckCircle2, Download, FileCheck2, FileWarning, Hash, ShieldCheck, Type, Upload } from "lucide-react";
 import builtInArabicFontUrl from "@/assets/Font.arabic.arc?url";
 

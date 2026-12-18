@@ -1,7 +1,14 @@
-import { defineConfig } from "vite";
-import react from "@vitejs/plugin-react-swc";
+// @lovable.dev/vite-tanstack-config already includes the following — do NOT add them manually
+// or the app will break with duplicate plugins:
+//   - TanStack devtools (dev-only, first), tanstackStart, viteReact, tailwindcss, tsConfigPaths,
+//     nitro (build-only using cloudflare as a default target), VITE_* env injection, @ path alias,
+//     React/TanStack dedupe, error logger plugins, and sandbox detection (port/host/strictPort).
+// Never set ssr.external or resolve.external: the Worker has no runtime module resolution, so
+// the build fails. Never add compression (compressPublicAssets, vite-plugin-compression):
+// hosting already compresses at the edge.
+// You can pass additional config via defineConfig({ vite: { ... }, etc... }) if needed.
 import path from "path";
-import { componentTagger } from "lovable-tagger";
+import { defineConfig } from "@lovable.dev/vite-tanstack-config";
 import { mcpPlugin } from "@lovable.dev/mcp-js/stacks/supabase/vite";
 
 /**
@@ -31,66 +38,28 @@ function unityFsTextTablesOnly() {
   };
 }
 
-// https://vitejs.dev/config/
-export default defineConfig(({ mode }) => ({
-  server: {
-    host: "::",
-    port: 8080,
-    hmr: {
-      overlay: false,
-    },
+export default defineConfig({
+  tanstackStart: {
+    // Redirect TanStack Start's bundled server entry to src/server.ts (our SSR error wrapper).
+    // nitro/vite builds from this
+    server: { entry: "server" },
   },
-  plugins: [
-    unityFsTextTablesOnly(),
-    react(),
-    mode === "development" && componentTagger(),
-    mcpPlugin(),
-  ].filter(Boolean),
-  resolve: {
-    // Lovable builds the browser application independently of pnpm's
-    // patchedDependencies. Use the checked-in, verified UnityFS source so
-    // the LumenTale writer always includes the LZ4HC/header fixes.
-    alias: [
-      { find: "@", replacement: path.resolve(__dirname, "./src") },
-      {
-        find: /^unityfs-js$/,
-        replacement: path.resolve(__dirname, "./src/lib/vendor/unityfs-js/index.js"),
-      },
-      {
-        find: /^unityfs-js\/(.*)$/,
-        replacement: path.resolve(__dirname, "./src/lib/vendor/unityfs-js/$1"),
-      },
-    ],
-  },
-  // unityfs-js includes an optional image-decoder worker. ES output allows
-  // Vite to bundle it safely alongside the application chunks; LumenTale only
-  // reads MonoBehaviour text tables and never invokes image decoding.
-  worker: {
-    format: "es",
-  },
-  build: {
-    rollupOptions: {
-      output: {
-        manualChunks: {
-          "vendor-react": ["react", "react-dom", "react-router-dom"],
-          "vendor-radix": [
-            "@radix-ui/react-dialog",
-            "@radix-ui/react-popover",
-            "@radix-ui/react-dropdown-menu",
-            "@radix-ui/react-select",
-            "@radix-ui/react-tabs",
-            "@radix-ui/react-toast",
-            "@radix-ui/react-tooltip",
-            "@radix-ui/react-accordion",
-            "@radix-ui/react-checkbox",
-            "@radix-ui/react-switch",
-            "@radix-ui/react-separator",
-            "@radix-ui/react-label",
-          ],
-          "vendor-supabase": ["@supabase/supabase-js"],
-          "vendor-query": ["@tanstack/react-query"],
+  vite: {
+    plugins: [unityFsTextTablesOnly(), mcpPlugin()],
+    resolve: {
+      // Use the checked-in, verified UnityFS source so the LumenTale writer
+      // always includes the LZ4HC/header fixes.
+      alias: [
+        {
+          find: /^unityfs-js$/,
+          replacement: path.resolve(__dirname, "./src/lib/vendor/unityfs-js/index.js"),
         },
-      },
+        {
+          find: /^unityfs-js\/(.*)$/,
+          replacement: path.resolve(__dirname, "./src/lib/vendor/unityfs-js/$1"),
+        },
+      ],
     },
+    worker: { format: "es" },
   },
-}));
+});

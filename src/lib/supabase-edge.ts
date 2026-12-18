@@ -12,3 +12,10 @@ export function getSupabaseHeaders(extra: Record<string, string> = {}): Record<s
     ...extra,
   };
 }
+
+/** FormData requests must let the browser set the multipart boundary. */
+export function getSupabaseFormDataHeaders(): Record<string, string> {
+  const headers = getSupabaseHeaders();
+  delete headers["Content-Type"];
+  return headers;
+}

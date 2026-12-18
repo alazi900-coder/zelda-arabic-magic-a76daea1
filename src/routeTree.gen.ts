@@ -40,6 +40,7 @@ import { Route as SteinsGatePspRouteImport } from './routes/steins-gate-psp'
 import { Route as TwomStoriesRouteImport } from './routes/twom-stories'
 import { Route as WilayRouteImport } from './routes/wilay'
 import { Route as XenobladeRouteImport } from './routes/xenoblade'
+import { Route as IndexIndexRouteImport } from './routes/index/index'
 import { Route as ApiAlborihiProxyRouteImport } from './routes/api/alborihi-proxy'
 import { Route as Black2TextRouteImport } from './routes/black2/text'
 import { Route as GamesGameIdRouteImport } from './routes/games/$gameId'
@@ -217,6 +218,11 @@ const XenobladeRoute = XenobladeRouteImport.update({
   path: '/xenoblade',
   getParentRoute: () => rootRouteImport,
 } as any)
+const IndexIndexRoute = IndexIndexRouteImport.update({
+  id: '/index/',
+  path: '/index/',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiAlborihiProxyRoute = ApiAlborihiProxyRouteImport.update({
   id: '/api/alborihi-proxy',
   path: '/api/alborihi-proxy',
@@ -372,6 +378,7 @@ export interface FileRoutesByFullPath {
   '/risen2/fonts': typeof Risen2FontsRoute
   '/risen3/fonts': typeof Risen3FontsRoute
   '/inazuma/': typeof InazumaIndexRoute
+  '/index/': typeof IndexIndexRoute
   '/metroid-prime/': typeof MetroidPrimeIndexRoute
   '/pokemon/': typeof PokemonIndexRoute
   '/risen/': typeof RisenIndexRoute
@@ -426,6 +433,7 @@ export interface FileRoutesByTo {
   '/risen2/fonts': typeof Risen2FontsRoute
   '/risen3/fonts': typeof Risen3FontsRoute
   '/inazuma': typeof InazumaIndexRoute
+  '/index': typeof IndexIndexRoute
   '/metroid-prime': typeof MetroidPrimeIndexRoute
   '/pokemon': typeof PokemonIndexRoute
   '/risen': typeof RisenIndexRoute
@@ -481,6 +489,7 @@ export interface FileRoutesById {
   '/risen2/fonts': typeof Risen2FontsRoute
   '/risen3/fonts': typeof Risen3FontsRoute
   '/inazuma/': typeof InazumaIndexRoute
+  '/index/': typeof IndexIndexRoute
   '/metroid-prime/': typeof MetroidPrimeIndexRoute
   '/pokemon/': typeof PokemonIndexRoute
   '/risen/': typeof RisenIndexRoute
@@ -537,6 +546,7 @@ export interface FileRouteTypes {
     | '/risen2/fonts'
     | '/risen3/fonts'
     | '/inazuma/'
+    | '/index/'
     | '/metroid-prime/'
     | '/pokemon/'
     | '/risen/'
@@ -591,6 +601,7 @@ export interface FileRouteTypes {
     | '/risen2/fonts'
     | '/risen3/fonts'
     | '/inazuma'
+    | '/index'
     | '/metroid-prime'
     | '/pokemon'
     | '/risen'
@@ -645,6 +656,7 @@ export interface FileRouteTypes {
     | '/risen2/fonts'
     | '/risen3/fonts'
     | '/inazuma/'
+    | '/index/'
     | '/metroid-prime/'
     | '/pokemon/'
     | '/risen/'
@@ -700,6 +712,7 @@ export interface RootRouteChildren {
   Risen2FontsRoute: typeof Risen2FontsRoute
   Risen3FontsRoute: typeof Risen3FontsRoute
   InazumaIndexRoute: typeof InazumaIndexRoute
+  IndexIndexRoute: typeof IndexIndexRoute
   MetroidPrimeIndexRoute: typeof MetroidPrimeIndexRoute
   PokemonIndexRoute: typeof PokemonIndexRoute
   RisenIndexRoute: typeof RisenIndexRoute
@@ -925,6 +938,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof XenobladeRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/index/': {
+      id: '/index/'
+      path: '/index'
+      fullPath: '/index/'
+      preLoaderRoute: typeof IndexIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/alborihi-proxy': {
       id: '/api/alborihi-proxy'
       path: '/api/alborihi-proxy'
@@ -1124,6 +1144,7 @@ const rootRouteChildren: RootRouteChildren = {
   Risen2FontsRoute: Risen2FontsRoute,
   Risen3FontsRoute: Risen3FontsRoute,
   InazumaIndexRoute: InazumaIndexRoute,
+  IndexIndexRoute: IndexIndexRoute,
   MetroidPrimeIndexRoute: MetroidPrimeIndexRoute,
   PokemonIndexRoute: PokemonIndexRoute,
   RisenIndexRoute: RisenIndexRoute,

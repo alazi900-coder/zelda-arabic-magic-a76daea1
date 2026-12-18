@@ -7,7 +7,7 @@ import { EditorState, hasTechnicalTags } from "@/components/editor/types";
 import { BuildPreview } from "@/components/editor/BuildConfirmDialog";
 import { repairTranslationTagsForBuild } from "@/lib/xc3-build-tag-guard";
 import { diffFormatSpecifiers } from "@/lib/format-specifier-guard";
-import { getEdgeFunctionUrl, getSupabaseHeaders } from "@/lib/supabase-edge";
+import { getEdgeFunctionUrl, getSupabaseFormDataHeaders } from "@/lib/supabase-edge";
 import { buildRisenOutputFromState } from "@/lib/risen-extractor";
 import { buildRisen3OutputFromState } from "@/lib/risen3-extractor";
 import { BLACK2_DOCUMENT_KEY, exportBlack2Json, type Black2JsonDocument } from "@/lib/pokemon-black2/black2-json";
@@ -1100,7 +1100,7 @@ export function useEditorBuild({ state, setState, setLastSaved, arabicNumerals, 
         setBuildProgress("إرسال للمعالجة...");
         const response = await fetch(getEdgeFunctionUrl("arabize-xenoblade?mode=build"), {
           method: 'POST',
-          headers: getSupabaseHeaders(),
+          headers: getSupabaseFormDataHeaders(),
           body: formData,
         });
         if (!response.ok) {

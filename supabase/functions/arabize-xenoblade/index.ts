@@ -1,3 +1,5 @@
+import { applyBdatJsonTranslations, buildZip, extractBdatJsonEntries } from './build-utils.ts';
+
 
 const corsHeaders = {
   'Access-Control-Allow-Origin': '*',
@@ -363,175 +365,6 @@ function rebuildMSBT(data: Uint8Array, entries: MsbtEntry[], entriesToModify?: S
   return result;
 }
 
-// ============= Simple ZIP builder =============
-function buildZip(files: { name: string; data: Uint8Array }[]): Uint8Array {
-  const localHeaders: Uint8Array[] = [];
-  const centralHeaders: Uint8Array[] = [];
-  let offset = 0;
-
-  for (const file of files) {
-    const nameBytes = new TextEncoder().encode(file.name);
-    // Local file header (30 + nameLen + data)
-    const local = new Uint8Array(30 + nameBytes.length + file.data.length);
-    const lv = new DataView(local.buffer);
-    lv.setUint32(0, 0x04034B50, true); // signature
-    lv.setUint16(4, 20, true); // version needed
-    lv.setUint16(8, 0, true); // compression: store
-    lv.setUint32(18, file.data.length, true); // compressed size
-    lv.setUint32(22, file.data.length, true); // uncompressed size
-    lv.setUint16(26, nameBytes.length, true);
-    local.set(nameBytes, 30);
-    local.set(file.data, 30 + nameBytes.length);
-    localHeaders.push(local);
-
-    // Central directory header (46 + nameLen)
-    const central = new Uint8Array(46 + nameBytes.length);
-    const cv = new DataView(central.buffer);
-    cv.setUint32(0, 0x02014B50, true); // signature
-    cv.setUint16(4, 20, true); // version made by
-    cv.setUint16(6, 20, true); // version needed
-    cv.setUint16(10, 0, true); // compression: store
-    cv.setUint32(20, file.data.length, true); // compressed size
-    cv.setUint32(24, file.data.length, true); // uncompressed size
-    cv.setUint16(28, nameBytes.length, true);
-    cv.setUint32(42, offset, true); // offset of local header
-    central.set(nameBytes, 46);
-    centralHeaders.push(central);
-
-    offset += local.length;
-  }
-
-  const centralDirOffset = offset;
-  let centralDirSize = 0;
-  for (const c of centralHeaders) centralDirSize += c.length;
-
-  // End of central directory (22 bytes)
-  const eocd = new Uint8Array(22);
-  const ev = new DataView(eocd.buffer);
-  ev.setUint32(0, 0x06054B50, true);
-  ev.setUint16(8, files.length, true);
-  ev.setUint16(10, files.length, true);
-  ev.setUint32(12, centralDirSize, true);
-  ev.setUint32(16, centralDirOffset, true);
-
-  const totalSize = offset + centralDirSize + 22;
-  const result = new Uint8Array(totalSize);
-  let pos = 0;
-  for (const l of localHeaders) { result.set(l, pos); pos += l.length; }
-  for (const c of centralHeaders) { result.set(c, pos); pos += c.length; }
-  result.set(eocd, pos);
-  return result;
-}
-
-// ============= BDAT JSON helpers =============
-// bdat-toolset extracts BDAT tables to JSON. Each JSON file contains one table
-// with an array of rows. Text fields are strings we can translate.
-// Structure: { "rows": [ { "col1": "value", "col2": 123, ... }, ... ] }
-// or: [ { "col1": "value", ... }, ... ]
-
-interface BdatJsonEntry {
-  bdatFile: string;    // source JSON filename
-  tableName: string;   // table name (from filename)
-  rowIndex: number;
-  columnName: string;
-  original: string;
-}
-
-function extractBdatJsonEntries(fileName: string, jsonText: string): BdatJsonEntry[] {
-  const entries: BdatJsonEntry[] = [];
-  const tableName = fileName.replace(/\.json$/i, '');
-
-  try {
-    const parsed = JSON.parse(jsonText);
-    // Support both { rows: [...] } and direct array formats
-    const rows: Record<string, unknown>[] = Array.isArray(parsed)
-      ? parsed
-      : (parsed.rows && Array.isArray(parsed.rows))
-        ? parsed.rows
-        : Object.values(parsed).find(v => Array.isArray(v)) as Record<string, unknown>[] || [];
-
-    for (let ri = 0; ri < rows.length; ri++) {
-      const row = rows[ri];
-      if (!row || typeof row !== 'object') continue;
-      for (const [col, val] of Object.entries(row)) {
-        if (typeof val === 'string' && val.trim().length > 0) {
-          // Skip pure numeric or hex hash strings
-          if (/^[0-9a-fA-Fx<>]+$/.test(val.trim())) continue;
-          entries.push({
-            bdatFile: fileName,
-            tableName,
-            rowIndex: ri,
-            columnName: col,
-            original: val,
-          });
-        }
-      }
-    }
-  } catch (e) {
-    console.warn(`Failed to parse BDAT JSON ${fileName}: ${e}`);
-  }
-
-  return entries;
-}
-
-function applyBdatJsonTranslations(
-  fileName: string,
-  jsonText: string,
-  translations: Record<string, string>,
-  protectedEntries: Set<string>,
-  processOptions: { arabicNumerals: boolean; mirrorPunct: boolean },
-): { json: string; modifiedCount: number } {
-  const parsed = JSON.parse(jsonText);
-  const rows: Record<string, unknown>[] = Array.isArray(parsed)
-    ? parsed
-    : (parsed.rows && Array.isArray(parsed.rows))
-      ? parsed.rows
-      : Object.values(parsed).find(v => Array.isArray(v)) as Record<string, unknown>[] || [];
-
-  let modifiedCount = 0;
-
-  for (let ri = 0; ri < rows.length; ri++) {
-    const row = rows[ri];
-    if (!row || typeof row !== 'object') continue;
-    for (const col of Object.keys(row)) {
-      if (typeof row[col] !== 'string') continue;
-      const key = `bdat:${fileName}:${ri}:${col}`;
-      const trans = translations[key];
-      if (trans !== undefined && trans !== '') {
-        if (protectedEntries.has(key)) {
-          let processed = reshapeArabic(trans);
-          if (processOptions.arabicNumerals) processed = convertToArabicNumerals(processed);
-          if (processOptions.mirrorPunct) processed = mirrorPunctuation(processed);
-          row[col] = processed;
-        } else if (hasArabicPresentationForms(trans)) {
-          row[col] = trans;
-        } else {
-          row[col] = processArabicText(trans, processOptions);
-        }
-        modifiedCount++;
-      }
-    }
-  }
-
-  // Reconstruct the JSON preserving original structure
-  let result: unknown;
-  if (Array.isArray(parsed)) {
-    result = rows;
-  } else if (parsed.rows) {
-    result = { ...parsed, rows };
-  } else {
-    // Find which key held the array
-    const arrayKey = Object.entries(parsed).find(([, v]) => Array.isArray(v));
-    if (arrayKey) {
-      result = { ...parsed, [arrayKey[0]]: rows };
-    } else {
-      result = parsed;
-    }
-  }
-
-  return { json: JSON.stringify(result, null, 2), modifiedCount };
-}
-
 // ============= Main Handler =============
 Deno.serve(async (req) => {
   if (req.method === 'OPTIONS') {
@@ -698,7 +531,18 @@ Deno.serve(async (req) => {
     for (const file of bdatJsonFiles) {
       try {
         const { json, modifiedCount: mc } = applyBdatJsonTranslations(
-          file.name, file.text, translations, protectedEntries, processOptions
+          file.name, file.text, translations, protectedEntries,
+          (translationText, isProtected) => {
+            if (isProtected) {
+              let processed = reshapeArabic(translationText);
+              if (processOptions.arabicNumerals) processed = convertToArabicNumerals(processed);
+              if (processOptions.mirrorPunct) processed = mirrorPunctuation(processed);
+              return processed;
+            }
+            return hasArabicPresentationForms(translationText)
+              ? translationText
+              : processArabicText(translationText, processOptions);
+          }
         );
         modifiedCount += mc;
         const jsonBytes = new TextEncoder().encode(json);

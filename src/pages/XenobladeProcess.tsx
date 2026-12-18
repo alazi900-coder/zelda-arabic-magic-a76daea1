@@ -8,7 +8,7 @@ import heroBg from "@/assets/xc3-hero-bg.jpg";
 import { categorizeBdatTable, categorizeByTableName, categorizeByColumnName, categorizeByFilename, type ExtractedEntry } from "@/components/editor/types";
 import type { BdatSchemaReport } from "@/lib/bdat-schema-inspector";
 import { loadBdatSettings, saveBdatSettings, formatMarginPct } from "@/lib/bdat-settings";
-import { getEdgeFunctionUrl, getSupabaseHeaders } from "@/lib/supabase-edge";
+import { getEdgeFunctionUrl, getSupabaseFormDataHeaders } from "@/lib/supabase-edge";
 
 type ProcessingStage = "idle" | "uploading" | "extracting" | "done" | "error";
 
@@ -276,7 +276,7 @@ const XenobladeProcess = () => {
         addLog("📤 إرسال ملفات MSBT/JSON للمعالجة...");
         const response = await fetch(getEdgeFunctionUrl("arabize-xenoblade?mode=extract"), {
           method: 'POST',
-          headers: getSupabaseHeaders(),
+          headers: getSupabaseFormDataHeaders(),
           body: formData,
         });
 

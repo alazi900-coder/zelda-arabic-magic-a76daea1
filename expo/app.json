@@ -1,0 +1,33 @@
+{
+  "expo": {
+    "name": "Remix of Zelda Arabic Patch",
+    "slug": "pae81de182d61430daa24885b04c84a6b",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "automatic",
+    "scheme": "pae81de182d61430daa24885b04c84a6b",
+    "platforms": ["ios", "android", "web"],
+    "ios": {
+      "supportsTablet": false,
+      "requireFullScreen": true,
+      "bundleIdentifier": "app.zeldaarabicpatch.wvgv66"
+    },
+    "web": {
+      "bundler": "metro",
+      "output": "single"
+    },
+    "plugins": [
+      "./plugins/lovable-android-min-sdk",
+      "expo-router",
+      "expo-asset",
+      "expo-status-bar",
+      "expo-web-browser",
+      "expo-image",
+      "expo-font"
+    ],
+    "android": {
+      "package": "app.zeldaarabicpatch.wvgv66"
+    }
+  }
+}

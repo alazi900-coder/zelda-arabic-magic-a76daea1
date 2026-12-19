@@ -25,6 +25,11 @@ const Auth = () => {
   const { user } = useAuth();
   const nextPath = safeNext(searchParams.get("next"));
   const returnUrl = window.location.origin + nextPath;
+  // Google refuses sign-in inside the phone app's embedded view, so the app offers email sign-in only.
+  const [inPhoneApp, setInPhoneApp] = useState(false);
+  useEffect(() => {
+    setInPhoneApp(navigator.userAgent.includes("ArabicGameToolsApp"));
+  }, []);
 
   useEffect(() => {
     if (user) navigate(nextPath);
@@ -71,6 +76,8 @@ const Auth = () => {
             سجّل دخولك لمزامنة ترجماتك بين أجهزتك
           </p>
 
+          {!inPhoneApp && (
+          <>
           <Button
             variant="outline"
             className="w-full mb-4 font-display"
@@ -94,6 +101,9 @@ const Auth = () => {
               <span className="bg-card px-2 text-muted-foreground">أو</span>
             </div>
           </div>
+
+          </>
+          )}
 
           <form onSubmit={handleEmailAuth} className="space-y-4">
             <Input

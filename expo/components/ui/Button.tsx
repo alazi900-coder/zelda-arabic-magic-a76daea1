@@ -20,8 +20,8 @@ const variantStyles = {
 };
 
 const textVariantStyles = {
-  default: "font-semibold text-primary-foreground",
-  tinted: "font-semibold text-primary",
+  default: "font-body-bold text-primary-foreground",
+  tinted: "font-body-bold text-primary",
   ghost: "text-primary",
 };
 

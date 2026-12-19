@@ -1,13 +1,17 @@
 {
   "expo": {
-    "name": "Remix of Zelda Arabic Patch",
+    "name": "تعريب الألعاب",
     "slug": "pae81de182d61430daa24885b04c84a6b",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
-    "userInterfaceStyle": "automatic",
+    "userInterfaceStyle": "dark",
     "scheme": "pae81de182d61430daa24885b04c84a6b",
-    "platforms": ["ios", "android", "web"],
+    "platforms": [
+      "ios",
+      "android",
+      "web"
+    ],
     "ios": {
       "supportsTablet": false,
       "requireFullScreen": true,
@@ -24,7 +28,8 @@
       "expo-status-bar",
       "expo-web-browser",
       "expo-image",
-      "expo-font"
+      "expo-font",
+      "expo-sharing"
     ],
     "android": {
       "package": "app.zeldaarabicpatch.wvgv66"

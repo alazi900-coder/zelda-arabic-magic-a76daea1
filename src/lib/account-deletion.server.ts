@@ -13,8 +13,8 @@ export interface AccountAdmin {
 }
 
 /**
- * Deletes the account's saved rows first and the account last, so a failure
- * never leaves saved data behind with no account that can reach it.
+ * Deletes saved rows first, then the account. Database cascades through its
+ * profile also remove concurrent saves and reject writes from stale sessions.
  */
 export async function deleteAccount(admin: AccountAdmin, userId: string): Promise<{ ok: boolean }> {
   for (const table of ACCOUNT_TABLES) {

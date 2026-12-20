@@ -1,0 +1,20 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1797784021517,
+      "tag": "0000_cascade_saved_data_on_account_deletion",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1797784036638,
+      "tag": "0001_optimize_private_profile_policy",
+      "breakpoints": true
+    }
+  ]
+}

@@ -1,0 +1,1 @@
+ALTER POLICY "Users can view their own profile" ON public.profiles USING ((SELECT auth.uid()) = id);

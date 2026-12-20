@@ -92,7 +92,7 @@ export default function LibraryScreen() {
       <HeaderActions
         actions={[
           { icon: "square.and.pencil", label: "محرر الترجمة", onPress: () => openPage("/editor", "محرر الترجمة") },
-          { icon: "person.circle", label: "الحساب", onPress: () => openPage("/auth", "الحساب") },
+          { icon: "person.circle", label: "الحساب", onPress: () => openPage("/account", "الحساب") },
         ]}
       />
       <FlatList
@@ -117,6 +117,17 @@ export default function LibraryScreen() {
           </View>
         }
         ItemSeparatorComponent={Separator}
+        ListFooterComponent={
+          <View className="items-center pt-group">
+            <Pressable
+              accessibilityRole="link"
+              onPress={() => router.push("/privacy")}
+              className="min-h-[44px] justify-center px-4 active:opacity-80"
+            >
+              <Text className="font-body-medium text-[15px] leading-6 text-primary">سياسة الخصوصية</Text>
+            </Pressable>
+          </View>
+        }
         renderItem={({ item }) => (
           <Pressable
             accessibilityRole="button"

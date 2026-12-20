@@ -1,0 +1,34 @@
+{
+  "configVersion": 0,
+  "apple": {
+    "info": {
+      "en-US": {
+        "title": "Arabic Game Translation Tools",
+        "subtitle": "Localize game text into Arabic",
+        "description": "Translate the text of your own game files into Arabic and rebuild them, right from your phone. Pick a game, import its text files, edit the translation, and save the finished files.\n\n- A library of supported games across Nintendo, PC, Android and PlayStation platforms, with search and platform filters\n- A translation editor with machine translation from the service you choose and a glossary for consistent terms\n- Rebuild translated files and save or share them\n- Email sign-in keeps saved projects and glossaries in your account, shared with the website\n- Delete your account and its saved data at any time\n\nThe tools need an internet connection. You supply your own game files; the app includes none. This is an independent fan project, not affiliated with or endorsed by any game publisher.",
+        "keywords": [
+          "fan",
+          "patch",
+          "mod",
+          "glossary",
+          "editor",
+          "dialogue",
+          "rtl",
+          "font",
+          "script",
+          "subtitles"
+        ],
+        "promoText": "Translate the text of your own game files into Arabic, rebuild them and save the result from your phone."
+      }
+    }
+  },
+  "play": {
+    "info": {
+      "en-US": {
+        "title": "Arabic Game Translation Tools",
+        "shortDescription": "Translate the text of your own game files into Arabic and rebuild them.",
+        "fullDescription": "Arabic Game Translation Tools helps you translate the text of your own game files into Arabic and rebuild them, from your phone.\n\nPick a game from the library, import its text files, edit the Arabic translation line by line, then build the finished files and save or share them from your phone.\n\nWhat you can do\n- Browse a library of supported games across Nintendo, PC, Android and PlayStation platforms, with search and platform filters.\n- Open the translation editor for a game and continue from the games you opened last.\n- Translate lines by hand or with the machine translation service you choose, and keep terms consistent with a glossary.\n- Rebuild the translated files and save them to your phone or share them.\n- Sign in with your email to keep saved translation projects and glossaries in your account, shared with the website.\n\nGood to know\n- The tools need an internet connection.\n- You supply your own game files. The app includes no game files.\n- This is an independent fan project and is not affiliated with or endorsed by any game publisher.\n- You can delete your account and everything saved in it at any time from the Account page."
+      }
+    }
+  }
+}

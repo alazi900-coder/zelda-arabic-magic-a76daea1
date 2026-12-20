@@ -10,6 +10,7 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AccountRouteImport } from './routes/account'
 import { Route as AuthRouteImport } from './routes/auth'
 import { Route as ClassicRouteImport } from './routes/classic'
 import { Route as CrashlandsRouteImport } from './routes/crashlands'
@@ -34,6 +35,7 @@ import { Route as NinthDawnRemakeRouteImport } from './routes/ninth-dawn-remake'
 import { Route as PhLogoRouteImport } from './routes/ph-logo'
 import { Route as PhTranslateRouteImport } from './routes/ph-translate'
 import { Route as PokemonUnbreakableTiesRouteImport } from './routes/pokemon-unbreakable-ties'
+import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as ProcessRouteImport } from './routes/process'
 import { Route as PwaStatusRouteImport } from './routes/pwa-status'
 import { Route as SteinsGatePspRouteImport } from './routes/steins-gate-psp'
@@ -42,6 +44,7 @@ import { Route as WilayRouteImport } from './routes/wilay'
 import { Route as XenobladeRouteImport } from './routes/xenoblade'
 import { Route as IndexIndexRouteImport } from './routes/index/index'
 import { Route as ApiAlborihiProxyRouteImport } from './routes/api/alborihi-proxy'
+import { Route as ApiDeleteAccountRouteImport } from './routes/api/delete-account'
 import { Route as Black2TextRouteImport } from './routes/black2/text'
 import { Route as GamesGameIdRouteImport } from './routes/games/$gameId'
 import { Route as InazumaIndexRouteImport } from './routes/inazuma/index'
@@ -66,6 +69,11 @@ import { Route as DotlovableOauthConsentRouteImport } from './routes/[.]lovable/
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AccountRoute = AccountRouteImport.update({
+  id: '/account',
+  path: '/account',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AuthRoute = AuthRouteImport.update({
@@ -188,6 +196,11 @@ const PokemonUnbreakableTiesRoute = PokemonUnbreakableTiesRouteImport.update({
   path: '/pokemon-unbreakable-ties',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PrivacyRoute = PrivacyRouteImport.update({
+  id: '/privacy',
+  path: '/privacy',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ProcessRoute = ProcessRouteImport.update({
   id: '/process',
   path: '/process',
@@ -226,6 +239,11 @@ const IndexIndexRoute = IndexIndexRouteImport.update({
 const ApiAlborihiProxyRoute = ApiAlborihiProxyRouteImport.update({
   id: '/api/alborihi-proxy',
   path: '/api/alborihi-proxy',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiDeleteAccountRoute = ApiDeleteAccountRouteImport.update({
+  id: '/api/delete-account',
+  path: '/api/delete-account',
   getParentRoute: () => rootRouteImport,
 } as any)
 const Black2TextRoute = Black2TextRouteImport.update({
@@ -331,6 +349,7 @@ const DotlovableOauthConsentRoute = DotlovableOauthConsentRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/account': typeof AccountRoute
   '/auth': typeof AuthRoute
   '/classic': typeof ClassicRoute
   '/crashlands': typeof CrashlandsRoute
@@ -355,6 +374,7 @@ export interface FileRoutesByFullPath {
   '/ph-logo': typeof PhLogoRoute
   '/ph-translate': typeof PhTranslateRoute
   '/pokemon-unbreakable-ties': typeof PokemonUnbreakableTiesRoute
+  '/privacy': typeof PrivacyRoute
   '/process': typeof ProcessRoute
   '/pwa-status': typeof PwaStatusRoute
   '/steins-gate-psp': typeof SteinsGatePspRoute
@@ -362,6 +382,7 @@ export interface FileRoutesByFullPath {
   '/wilay': typeof WilayRoute
   '/xenoblade': typeof XenobladeRoute
   '/api/alborihi-proxy': typeof ApiAlborihiProxyRoute
+  '/api/delete-account': typeof ApiDeleteAccountRoute
   '/black2/text': typeof Black2TextRoute
   '/games/$gameId': typeof GamesGameIdRoute
   '/inazuma/images': typeof InazumaImagesRoute
@@ -386,6 +407,7 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/account': typeof AccountRoute
   '/auth': typeof AuthRoute
   '/classic': typeof ClassicRoute
   '/crashlands': typeof CrashlandsRoute
@@ -410,6 +432,7 @@ export interface FileRoutesByTo {
   '/ph-logo': typeof PhLogoRoute
   '/ph-translate': typeof PhTranslateRoute
   '/pokemon-unbreakable-ties': typeof PokemonUnbreakableTiesRoute
+  '/privacy': typeof PrivacyRoute
   '/process': typeof ProcessRoute
   '/pwa-status': typeof PwaStatusRoute
   '/steins-gate-psp': typeof SteinsGatePspRoute
@@ -417,6 +440,7 @@ export interface FileRoutesByTo {
   '/wilay': typeof WilayRoute
   '/xenoblade': typeof XenobladeRoute
   '/api/alborihi-proxy': typeof ApiAlborihiProxyRoute
+  '/api/delete-account': typeof ApiDeleteAccountRoute
   '/black2/text': typeof Black2TextRoute
   '/games/$gameId': typeof GamesGameIdRoute
   '/inazuma/images': typeof InazumaImagesRoute
@@ -442,6 +466,7 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/account': typeof AccountRoute
   '/auth': typeof AuthRoute
   '/classic': typeof ClassicRoute
   '/crashlands': typeof CrashlandsRoute
@@ -466,6 +491,7 @@ export interface FileRoutesById {
   '/ph-logo': typeof PhLogoRoute
   '/ph-translate': typeof PhTranslateRoute
   '/pokemon-unbreakable-ties': typeof PokemonUnbreakableTiesRoute
+  '/privacy': typeof PrivacyRoute
   '/process': typeof ProcessRoute
   '/pwa-status': typeof PwaStatusRoute
   '/steins-gate-psp': typeof SteinsGatePspRoute
@@ -473,6 +499,7 @@ export interface FileRoutesById {
   '/wilay': typeof WilayRoute
   '/xenoblade': typeof XenobladeRoute
   '/api/alborihi-proxy': typeof ApiAlborihiProxyRoute
+  '/api/delete-account': typeof ApiDeleteAccountRoute
   '/black2/text': typeof Black2TextRoute
   '/games/$gameId': typeof GamesGameIdRoute
   '/inazuma/images': typeof InazumaImagesRoute
@@ -499,6 +526,7 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/account'
     | '/auth'
     | '/classic'
     | '/crashlands'
@@ -523,6 +551,7 @@ export interface FileRouteTypes {
     | '/ph-logo'
     | '/ph-translate'
     | '/pokemon-unbreakable-ties'
+    | '/privacy'
     | '/process'
     | '/pwa-status'
     | '/steins-gate-psp'
@@ -530,6 +559,7 @@ export interface FileRouteTypes {
     | '/wilay'
     | '/xenoblade'
     | '/api/alborihi-proxy'
+    | '/api/delete-account'
     | '/black2/text'
     | '/games/$gameId'
     | '/inazuma/images'
@@ -554,6 +584,7 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/account'
     | '/auth'
     | '/classic'
     | '/crashlands'
@@ -578,6 +609,7 @@ export interface FileRouteTypes {
     | '/ph-logo'
     | '/ph-translate'
     | '/pokemon-unbreakable-ties'
+    | '/privacy'
     | '/process'
     | '/pwa-status'
     | '/steins-gate-psp'
@@ -585,6 +617,7 @@ export interface FileRouteTypes {
     | '/wilay'
     | '/xenoblade'
     | '/api/alborihi-proxy'
+    | '/api/delete-account'
     | '/black2/text'
     | '/games/$gameId'
     | '/inazuma/images'
@@ -609,6 +642,7 @@ export interface FileRouteTypes {
   id:
     | '__root__'
     | '/'
+    | '/account'
     | '/auth'
     | '/classic'
     | '/crashlands'
@@ -633,6 +667,7 @@ export interface FileRouteTypes {
     | '/ph-logo'
     | '/ph-translate'
     | '/pokemon-unbreakable-ties'
+    | '/privacy'
     | '/process'
     | '/pwa-status'
     | '/steins-gate-psp'
@@ -640,6 +675,7 @@ export interface FileRouteTypes {
     | '/wilay'
     | '/xenoblade'
     | '/api/alborihi-proxy'
+    | '/api/delete-account'
     | '/black2/text'
     | '/games/$gameId'
     | '/inazuma/images'
@@ -665,6 +701,7 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AccountRoute: typeof AccountRoute
   AuthRoute: typeof AuthRoute
   ClassicRoute: typeof ClassicRoute
   CrashlandsRoute: typeof CrashlandsRoute
@@ -689,6 +726,7 @@ export interface RootRouteChildren {
   PhLogoRoute: typeof PhLogoRoute
   PhTranslateRoute: typeof PhTranslateRoute
   PokemonUnbreakableTiesRoute: typeof PokemonUnbreakableTiesRoute
+  PrivacyRoute: typeof PrivacyRoute
   ProcessRoute: typeof ProcessRoute
   PwaStatusRoute: typeof PwaStatusRoute
   SteinsGatePspRoute: typeof SteinsGatePspRoute
@@ -696,6 +734,7 @@ export interface RootRouteChildren {
   WilayRoute: typeof WilayRoute
   XenobladeRoute: typeof XenobladeRoute
   ApiAlborihiProxyRoute: typeof ApiAlborihiProxyRoute
+  ApiDeleteAccountRoute: typeof ApiDeleteAccountRoute
   Black2TextRoute: typeof Black2TextRoute
   GamesGameIdRoute: typeof GamesGameIdRoute
   InazumaImagesRoute: typeof InazumaImagesRoute
@@ -726,6 +765,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/account': {
+      id: '/account'
+      path: '/account'
+      fullPath: '/account'
+      preLoaderRoute: typeof AccountRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/auth': {
@@ -896,6 +942,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PokemonUnbreakableTiesRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/privacy': {
+      id: '/privacy'
+      path: '/privacy'
+      fullPath: '/privacy'
+      preLoaderRoute: typeof PrivacyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/process': {
       id: '/process'
       path: '/process'
@@ -950,6 +1003,13 @@ declare module '@tanstack/react-router' {
       path: '/api/alborihi-proxy'
       fullPath: '/api/alborihi-proxy'
       preLoaderRoute: typeof ApiAlborihiProxyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/delete-account': {
+      id: '/api/delete-account'
+      path: '/api/delete-account'
+      fullPath: '/api/delete-account'
+      preLoaderRoute: typeof ApiDeleteAccountRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/black2/text': {
@@ -1097,6 +1157,7 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AccountRoute: AccountRoute,
   AuthRoute: AuthRoute,
   ClassicRoute: ClassicRoute,
   CrashlandsRoute: CrashlandsRoute,
@@ -1121,6 +1182,7 @@ const rootRouteChildren: RootRouteChildren = {
   PhLogoRoute: PhLogoRoute,
   PhTranslateRoute: PhTranslateRoute,
   PokemonUnbreakableTiesRoute: PokemonUnbreakableTiesRoute,
+  PrivacyRoute: PrivacyRoute,
   ProcessRoute: ProcessRoute,
   PwaStatusRoute: PwaStatusRoute,
   SteinsGatePspRoute: SteinsGatePspRoute,
@@ -1128,6 +1190,7 @@ const rootRouteChildren: RootRouteChildren = {
   WilayRoute: WilayRoute,
   XenobladeRoute: XenobladeRoute,
   ApiAlborihiProxyRoute: ApiAlborihiProxyRoute,
+  ApiDeleteAccountRoute: ApiDeleteAccountRoute,
   Black2TextRoute: Black2TextRoute,
   GamesGameIdRoute: GamesGameIdRoute,
   InazumaImagesRoute: InazumaImagesRoute,

@@ -159,7 +159,11 @@ export default function GameLibrary() {
 
         <footer className="mt-10 flex flex-wrap items-center justify-between gap-3 border-t border-border pt-6 text-xs text-muted-foreground">
           <span className="inline-flex items-center gap-1.5"><ShieldCheck className="h-4 w-4" /> المشاريع المحفوظة تبقى محلياً على جهازك. لا تُمسح عند التنقل.</span>
-          <Link to="/editor" className="text-primary hover:underline">محرر الترجمة المشترك (الجلسة الحالية)</Link>
+          <span className="flex flex-wrap items-center gap-x-4 gap-y-2">
+            <Link to="/editor" className="text-primary hover:underline">محرر الترجمة المشترك (الجلسة الحالية)</Link>
+            <Link to="/account" className="hover:underline">الحساب</Link>
+            <Link to="/privacy" className="hover:underline">سياسة الخصوصية</Link>
+          </span>
         </footer>
       </div>
     </main>

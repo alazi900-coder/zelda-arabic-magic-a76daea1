@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useNavigate, useSearchParams } from "@/lib/router-compat";
+import { Link, useNavigate, useSearchParams } from "@/lib/router-compat";
 import { supabase } from "@/integrations/supabase/client";
 import { lovable } from "@/integrations/lovable/index";
 import { Button } from "@/components/ui/button";
@@ -140,6 +140,9 @@ const Auth = () => {
             >
               {isLogin ? "إنشاء حساب" : "تسجيل الدخول"}
             </button>
+          </p>
+          <p className="text-xs text-center mt-4 font-body text-muted-foreground">
+            <Link to="/privacy" className="underline">سياسة الخصوصية</Link>
           </p>
         </CardContent>
       </Card>
